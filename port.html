@@ -1,0 +1,1636 @@
+<!<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>អ៊ុច សុងឆាយ / Ouch Songchhay | IT Internship Portfolio</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="css.css">
+
+    <!-- Google Fonts: Inter & Noto Sans Khmer -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Khmer:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+-- QRCode.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Khmer', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#0b1120',
+                        darkCard: '#111827',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+        }
+
+        /* ==================== GLASSMORPHISM SURFACES ==================== */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .dark .glass-nav {
+            background: rgba(11, 17, 32, 0.85);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(203, 213, 225, 0.7);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        }
+        .dark .glass-card {
+            background: rgba(17, 24, 39, 0.78);
+            border: 1px solid rgba(51, 65, 85, 0.65);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        /* ==================== IRON MAN HOVER SCANNER CARD ==================== */
+        .ironman-card {
+            position: relative;
+            width: 300px;
+            max-width: 100%;
+            height: 380px;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 2px solid rgba(56, 189, 248, 0.45);
+            box-shadow: 0 20px 45px rgba(2, 132, 199, 0.22);
+            cursor: crosshair;
+            user-select: none;
+            background: #0f172a;
+        }
+        .ironman-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .ironman-overlay {
+            position: absolute;
+            inset: 0;
+            clip-path: circle(0px at 50% 50%);
+            transition: clip-path 0.08s ease-out;
+            pointer-events: none;
+        }
+        .scanner-ring {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 0 22px #38bdf8, inset 0 0 16px rgba(56, 189, 248, 0.55);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .ironman-card:hover .scanner-ring,
+        .ironman-card.scanning .scanner-ring {
+            opacity: 1;
+        }
+        .hint-tag {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.88);
+            color: #38bdf8;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+            pointer-events: none;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+
+        /* ==================== MORPHING PARTICLES DEMO ==================== */
+        .morph-stage {
+            position: relative;
+            width: 100%;
+            height: 290px;
+            background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+        .morph-dot {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 800;
+            color: #fff;
+            transform: translate(-50%, -50%);
+            transition: top 1.1s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        left 1.1s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        background-color 0.8s ease,
+                        box-shadow 0.8s ease;
+        }
+
+        /* ==================== 6-DICE ROLLER ANIMATION ==================== */
+        @keyframes diceShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-14deg) scale(1.08); }
+            50% { transform: rotate(14deg) scale(1.08); }
+            75% { transform: rotate(-8deg) scale(1.04); }
+        }
+    
+    </style>
+    <!-- QRCode.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- External JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-darkBg dark:text-slate-100 transition-colors duration-300 selection:bg-sky-500 selection:text-white">
+
+    <!-- ==================== 1. STICKY TOP NAVBAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#about" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center text-white font-bold text-base shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform">
+                        &lt;/&gt;
+                    </div>
+                    <span class="font-extrabold text-lg sm:text-xl tracking-tight">
+                        Songchhay<span class="text-sky-500">.Dev</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+                    <a href="#about" data-i18n="navAbout" class="text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors">About Me</a>
+                    <a href="#projects" data-i18n="navProjects" class="text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Projects</a>
+                    <a href="#education" data-i18n="navEducation" class="text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Education</a>
+                    <a href="#contact" data-i18n="navContact" class="text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 transition-colors">Contact Me</a>
+                </nav>
+
+                <!-- Controls: EN/ខ្មែរ Switcher, Theme Toggle & Mobile Menu -->
+                <div class="flex items-center gap-2.5">
+                    <button id="langToggle" type="button" aria-label="Switch Language"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:border-sky-500 dark:hover:border-sky-400 text-slate-700 dark:text-slate-200 transition-all">
+                        EN / ខ្មែរ
+                    </button>
+
+                    <button id="themeToggle" type="button" aria-label="Toggle Dark or Light Mode"
+                        class="w-10 h-10 rounded-xl flex items-center justify-center border border-slate-300 dark:border-slate-700 hover:border-sky-500 dark:hover:border-sky-400 text-slate-700 dark:text-slate-200 transition-all">
+                        <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+                    </button>
+
+                    <button id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu"
+                        class="md:hidden w-10 h-10 rounded-xl flex items-center justify-center border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                        <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-darkBg/95 backdrop-blur-xl">
+            <div class="px-4 py-3 space-y-1.5">
+                <a href="#about" data-i18n="navAbout" class="mobile-link block px-4 py-2.5 rounded-xl font-medium hover:bg-sky-500/10 hover:text-sky-500">About Me</a>
+                <a href="#projects" data-i18n="navProjects" class="mobile-link block px-4 py-2.5 rounded-xl font-medium hover:bg-sky-500/10 hover:text-sky-500">Projects</a>
+                <a href="#education" data-i18n="navEducation" class="mobile-link block px-4 py-2.5 rounded-xl font-medium hover:bg-sky-500/10 hover:text-sky-500">Education</a>
+                <a href="#contact" data-i18n="navContact" class="mobile-link block px-4 py-2.5 rounded-xl font-medium hover:bg-sky-500/10 hover:text-sky-500">Contact Me</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. ABOUT ME SECTION ==================== -->
+    <section id="about" class="pt-28 pb-20 sm:pt-32 sm:pb-24 relative overflow-hidden">
+        <!-- Ambient Glow -->
+        <div class="absolute top-24 -left-24 w-72 h-72 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 -right-24 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Left Column: Interactive Iron Man Hover Scanner Profile Card -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="ironman-card" id="ironmanCard">
+                        <!-- Base Image (Personal Photo with Styled Developer Avatar Fallback) -->
+                        <img id="personalBaseImg"
+                             src="image/personal.png"
+                             alt="អ៊ុច សុងឆាយ / Ouch Songchhay"
+                             class="img-base"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80';">
+
+                        <!-- Overlay Suit Image revealed dynamically inside 75px circle -->
+                        <div class="ironman-overlay" id="ironmanOverlay">
+                            <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/fa3d5016-3f96-4a86-9a0e-0cc8738a5385/dgkkue2-8ae1b2ee-d716-49bc-9812-dd36386c9dac.jpg/v1/fill/w_812,h_784,q_75,strp/prepped_to_invade_ii_by_lcpldayday_dgkkue2-fullview.jpg"
+                                 alt="Armor Suit Overlay"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x760/0f172a/38bdf8?text=ARMOR+SUIT+MODE';">
+                        </div>
+
+                        <!-- Glowing Scanner Ring -->
+                        <div class="scanner-ring" id="scannerRing"></div>
+
+                        <!-- Bottom Pill Badge -->
+                        <span class="hint-tag">IT Student • Year 2 ⚡</span>
+                    </div>
+                    <p data-i18n="hoverHint" class="text-xs text-slate-500 dark:text-slate-400 mt-3 text-center">
+                        <i class="fa-solid fa-computer-mouse text-sky-500 mr-1"></i>
+                        អូស Mouse (ឬប៉ះ) លើរូបភាពដើម្បីបើក Armor Scanner
+                    </p>
+                </div>
+
+                <!-- Right Column: Personal Info, Bio & Categorized Skills -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-600 dark:text-sky-400 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span data-i18n="aboutBadge">IT Internship • Year 2 Student (2025–Now)</span>
+                    </div>
+
+                    <div>
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                            <span>អ៊ុច សុងឆាយ / Ouch Songchhay</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400 mt-1.5">
+                            IT Internship / Software &amp; Web Development
+                        </p>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 flex items-center justify-center lg:justify-start gap-2">
+                            <i class="fa-solid fa-graduation-cap text-sky-500"></i>
+                            <span>Build Bright University (BBU) • Battambang, Cambodia</span>
+                        </p>
+                    </div>
+
+                    <p data-i18n="heroBio" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        ខ្ញុំជានិស្សិតឆ្នាំទី២ ដែលកំពុងស្វែងរកឱកាសការងារ (IT Internship) ដែលទាក់ទងនឹងជំនាញដែលខ្ញុំបានរៀន និងការអនុវត្តកន្លងមក ដើម្បីមកធ្វើការជាក់ស្តែង និងអភិវឌ្ឍសមត្ថភាពឱ្យកាន់តែប្រសើរ។
+                    </p>
+
+                    <!-- Core Skills & Technologies -->
+                    <div class="space-y-3 pt-1">
+                        <h2 data-i18n="skillsHeading" class="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                            Core Skills &amp; Technologies
+                        </h2>
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                            <span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/25">
+                                <i class="fa-brands fa-html5 mr-1"></i> HTML
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/25">
+                                <i class="fa-brands fa-css3-alt mr-1"></i> CSS
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border border-yellow-500/25">
+                                <i class="fa-brands fa-js mr-1"></i> JavaScript
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/25">
+                                <i class="fa-brands fa-java mr-1"></i> Java
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+                                <i class="fa-brands fa-python mr-1"></i> Python
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25">
+                                <i class="fa-solid fa-code mr-1"></i> C Programming
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/25">
+                                <i class="fa-solid fa-network-wired mr-1"></i> Network Basic
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white font-bold text-sm shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-flask"></i>
+                            <span data-i18n="btnTestProjects">Test Interactive Projects (8)</span>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-xl glass-card hover:border-sky-500/50 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-telegram text-sky-500"></i>
+                            <span data-i18n="btnContactMe">Contact Me</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. PROJECTS SECTION (8 TESTABLE APPS) ==================== -->
+    <section id="projects" class="py-20 sm:py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-sky-500 font-bold text-xs sm:text-sm uppercase tracking-widest">Interactive Practice / គម្រោងសាកល្បងផ្ទាល់</span>
+                <h2 data-i18n="projectsTitle" class="text-3xl sm:text-4xl font-extrabold mt-2">Testable Projects &amp; Mini-Apps</h2>
+                <p data-i18n="projectsSub" class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-3">
+                    ចុចប៊ូតុង <strong>"Test Project"</strong> លើកាតណាមួយខាងក្រោម ដើម្បីបើកសាកល្បងកម្មវិធីទាំង ៨ ដោយផ្ទាល់។
+                </p>
+            </div>
+
+            <!-- 8 Project Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Project 1: 30-Particle Morphing Shapes -->
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-sky-500/60 transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-slate-900 via-indigo-950 to-sky-900 flex items-center justify-center relative">
+                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-black/40 text-sky-300">#01</span>
+                            <div class="flex items-center gap-3 text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-gem text-sky-400"></i>
+                                <i class="fa-solid fa-star text-yellow-400"></i>
+                                <i class="fa-solid fa-heart text-rose-500"></i>
+                                <i class="fa-solid fa-book-open text-emerald-400"></i>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-base group-hover:text-sky-400 transition-colors">30-Particle Morphing Shapes</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                                ចំណុចមានលេខ ៣០ គ្រាប់រត់ប្តូររូបរាងរវាង Diamond, Star, Heart និង Book ដោយប្រើគណិតវិទ្យា។
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-sky-500/15 text-sky-600 dark:text-sky-300">Geometry Math</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-200 dark:bg-slate-800">CSS Transitions</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button type="button" onclick="openProjectDemo('morph')" class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-play"></i> <span data-i18n="btnTest">Test Project</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 2: QR-Code Generator -->
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-sky-500/60 transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 flex items-center justify-center relative">
+                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-black/40 text-purple-300">#02</span>
+                            <div class="w-16 h-16 rounded-xl bg-white flex items-center justify-center text-3xl text-slate-900 shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-qrcode"></i>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-base group-hover:text-sky-400 transition-colors">QR-Code Generator</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                                បង្កើត QR Code ពី Link ឬអក្សរ ប្តូរពណ៌ រើសទំហំ និងទាញយកជារូបភាព PNG បានភ្លាមៗ។
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-purple-500/15 text-purple-600 dark:text-purple-300">QRCode.js</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-200 dark:bg-slate-800">PNG Export</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button type="button" onclick="openProjectDemo('qr')" class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-play"></i> <span data-i18n="btnTest">Test Project</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 3: Weather Forecast App -->
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-sky-500/60 transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-sky-800 via-cyan-900 to-slate-900 flex items-center justify-center relative">
+                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-black/40 text-cyan-300">#03</span>
+                            <div class="flex items-center gap-3 text-white group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-cloud-sun text-4xl text-amber-300"></i>
+                                <span class="text-2xl font-extrabold">31°C</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-base group-hover:text-sky-400 transition-colors">Weather Forecast App</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                                ស្វែងរកអាកាសធាតុតាមខេត្ត/ក្រុង បង្ហាញសីតុណ្ហភាព សំណើម និងល្បឿនខ្យល់យ៉ាងច្បាស់។
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-cyan-500/15 text-cyan-600 dark:text-cyan-300">Weather API</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-200 dark:bg-slate-800">Async JS</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button type="button" onclick="openProjectDemo('weather')" class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-play"></i> <span data-i18n="btnTest">Test Project</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 4: My Movie Glassmorphism Auth UI -->
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-sky-500/60 transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-fuchsia-950 via-pink-900 to-slate-900 flex items-center justify-center relative">
+                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-black/40 text-pink-300">#04</span>
+                            <div class="px-4 py-2.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-bold group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-film text-pink-400 mr-1.5"></i> My Movie UI
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-base group-hover:text-sky-400 transition-colors">My Movie Glass Auth UI</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                                ផ្ទាំង Login / Sign Up បែប Glassmorphism ជាមួយប៊ូតុងបិទ/បើកមើលពាក្យសម្ងាត់។
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-pink-500/15 text-pink-600 dark:text-pink-300">Glassmorphism</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-200 dark:bg-slate-800">DOM Forms</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button type="button" onclick="openProjectDemo('auth')" class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-play"></i> <span data-i18n="btnTest">Test Project</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 5: 6-Dice Roller Game -->
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-sky-500/60 transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-emerald-900 via-teal-950 to-slate-900 flex items-center justify-center relative">
+                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-black/40 text-emerald-300">#05</span>
+                            <div class="flex items-center gap-2 text-3xl text-white group-hover:rotate-12 transition-transform">
+                                <i class="fa-solid fa-dice-six text-emerald-400"></i>
+                                <i class="fa-solid fa-dice-five text-amber-300"></i>
+                                <i class="fa-solid fa-dice-one text-rose-400"></i>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-base group-hover:text-sky-400 transition-colors">6-Dice Roller (គ្រាប់ឡុកឡាក់ ៦)</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                                កម្មវិធីក្រឡុកគ្រាប់ឡុកឡាក់ ៦ គ្រាប់ព្រមគ្នា គណនាផលបូក និងប្រាប់លទ្ធផល (តូច / ធំ / ការ៉េ)។
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Random RNG</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-200 dark:bg-slate-800">CSS Grid</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button type="button" onclick="openProjectDemo('dice')" class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-play"></i> <span data-i18n="btnTest">Test Project</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 6: Classic Snake Game -->
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-sky-500/60 transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-lime-950 via-green-900 to-slate-900 flex items-center justify-center relative">
+                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-black/40 text-lime-300">#06</span>
+                            <div class="flex items-center gap-2 text-3xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-staff-snake text-lime-400"></i>
+                                <i class="fa-solid fa-apple-whole text-rose-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-base group-hover:text-sky-400 transition-colors">Classic Snake Game (ហ្គេមពស់)</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                                ហ្គេមពស់ស៊ីផ្លែប៉ោមលើ HTML5 Canvas អាចបញ្ជាដោយព្រួញ Keyboard និងប៊ូតុងលើទូរស័ព្ទ។
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-lime-500/15 text-lime-600 dark:text-lime-300">HTML5 Canvas</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-200 dark:bg-slate-800">Game Loop</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button type="button" onclick="openProjectDemo('snake')" class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-play"></i> <span data-i18n="btnTest">Test Project</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 7: Smart Calculator -->
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-sky-500/60 transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-amber-950 via-orange-900 to-slate-900 flex items-center justify-center relative">
+                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-black/40 text-amber-300">#07</span>
+                            <div class="w-14 h-16 rounded-xl bg-slate-950/80 border border-amber-400/40 flex flex-col items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-calculator text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-base group-hover:text-sky-400 transition-colors">Smart Calculator</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                                ម៉ាស៊ីនគិតលេខឆ្លាតវៃ គាំទ្រប្រមាណវិធីបូក ដក គុណ ចែក ភាគរយ ឫសការ៉េ និងកំណត់ត្រាគណនា។
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-amber-500/15 text-amber-600 dark:text-amber-300">Math Logic</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-200 dark:bg-slate-800">JS Logic</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button type="button" onclick="openProjectDemo('calculator')" class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-play"></i> <span data-i18n="btnTest">Test Project</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 8: Smart Portfolio Assistant Chatbot -->
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-sky-500/60 transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-violet-950 via-indigo-900 to-slate-900 flex items-center justify-center relative">
+                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-black/40 text-violet-300">#08</span>
+                            <div class="w-16 h-16 rounded-2xl bg-violet-500/20 border border-violet-400/40 flex items-center justify-center text-3xl text-violet-300 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-base group-hover:text-sky-400 transition-colors">AI &amp; Portfolio Chatbot</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                                ជំនួយការឆ្លើយសំណួរអំពីប្រវត្តិ ជំនាញ ការសិក្សា និងគម្រោងទាំង ៨ ទាំងភាសាខ្មែរ និងអង់គ្លេស។
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-violet-500/15 text-violet-600 dark:text-violet-300">Smart NLP</span>
+                                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-200 dark:bg-slate-800">Gemini Ready</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button type="button" onclick="openProjectDemo('chatbot')" class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-play"></i> <span data-i18n="btnTest">Test Project</span>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. EDUCATION SECTION (BBU & REAL TRANSCRIPT) ==================== -->
+    <section id="education" class="py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-sky-500 font-bold text-xs sm:text-sm uppercase tracking-widest">Academic Record / ប្រវត្តិការសិក្សា</span>
+                <h2 data-i18n="educationTitle" class="text-3xl sm:text-4xl font-extrabold mt-2">Education &amp; Grade Transcript</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Column: Student / University Visual Card -->
+                <div class="lg:col-span-4 glass-card rounded-2xl p-6 text-center space-y-4">
+                    <div class="relative w-full h-60 rounded-xl overflow-hidden bg-gradient-to-br from-sky-900 to-indigo-950 border border-sky-500/30">
+                        <img src="image/education.png"
+                             alt="Build Bright University Student"
+                             class="w-full h-full object-cover"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent flex flex-col justify-end p-4 text-left">
+                            <span class="inline-block w-fit px-2.5 py-0.5 rounded-md bg-sky-500 text-slate-950 font-extrabold text-[11px] mb-1">
+                                2025 – NOW
+                            </span>
+                            <p class="text-white font-bold text-sm">Build Bright University (BBU)</p>
+                            <p class="text-slate-300 text-xs">Battambang Campus</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/20">
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Current Level</p>
+                            <p class="font-extrabold text-base text-sky-500">Year 2</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Total GPA (Y1)</p>
+                            <p class="font-extrabold text-base text-emerald-500">3.55</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Top Degree Info + Bottom Study Years & Transcript -->
+                <div class="lg:col-span-8 space-y-6">
+                    <!-- Top Header Card -->
+                    <div class="glass-card rounded-2xl p-6 border-l-4 border-l-sky-500">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 text-xs font-bold">
+                                2025 – Now • Year 2 Undergraduate
+                            </span>
+                            <span class="text-xs font-bold text-emerald-500">
+                                <i class="fa-solid fa-award mr-1"></i> Cumulative GPA: 3.55 / 4.00
+                            </span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold mt-3">
+                            អ៊ុច សុងឆាយ / Ouch Songchhay
+                        </h3>
+                        <p class="text-sm sm:text-base font-semibold text-sky-500 mt-1">
+                            Bachelor of Information Technology (IT) • Build Bright University (BBU)
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                            កំពុងសិក្សាឆ្នាំទី ២ ផ្នែកបច្ចេកវិទ្យាព័ត៌មាន ដោយផ្តោតលើការសរសេរកម្មវិធី Web Development (HTML, CSS, JavaScript), Programming Languages (Java, Python, C) និងមូលដ្ឋានគ្រឹះបណ្តាញ (Network Basic)។
+                        </p>
+                    </div>
+
+                    <!-- Bottom Study Year Tabs & Grade Table -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <h4 class="font-bold text-base flex items-center gap-2">
+                                <i class="fa-solid fa-table-list text-sky-500"></i>
+                                <span>តារាងប្រតិបត្តិពិន្ទុ (Academic Transcript)</span>
+                            </h4>
+
+                            <!-- Year Tabs -->
+                            <div class="flex items-center gap-2 bg-slate-200/70 dark:bg-slate-800/80 p-1 rounded-xl">
+                                <button type="button" onclick="switchEduTab('y1s1', this)" class="edu-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition-all">
+                                    Year 1 • Sem 1
+                                </button>
+                                <button type="button" onclick="switchEduTab('y1s2', this)" class="edu-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-sky-500 transition-all">
+                                    Year 1 • Sem 2
+                                </button>
+                                <button type="button" onclick="switchEduTab('y2', this)" class="edu-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-sky-500 transition-all">
+                                    Year 2 (Now)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="eduTranscriptContainer" class="overflow-x-auto">
+                            <!-- Filled dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. CONTACT ME SECTION (TELEGRAM DIRECT) ==================== -->
+    <section id="contact" class="py-20 sm:py-24 bg-slate-100/70 dark:bg-slate-900/40 border-t border-slate-200/80 dark:border-slate-800/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-sky-500 font-bold text-xs sm:text-sm uppercase tracking-widest">Get In Touch / ទំនាក់ទំនង</span>
+                <h2 data-i18n="contactTitle" class="text-3xl sm:text-4xl font-extrabold mt-2">Contact Me</h2>
+                <p data-i18n="contactSub" class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-3">
+                    បំពេញសារខាងក្រោម ហើយចុច <strong>"Send Message to Telegram"</strong> ដើម្បីផ្ញើសារមកកាន់ Telegram របស់ខ្ញុំផ្ទាល់។
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <!-- Contact Info Cards -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Full Name</p>
+                            <p class="font-bold text-sm">អ៊ុច សុងឆាយ / Ouch Songchhay</p>
+                        </div>
+                    </div>
+
+                    <a href="mailto:chhay5486@gmail.com" class="glass-card rounded-2xl p-5 flex items-center gap-4 hover:border-sky-500/60 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Email</p>
+                            <p class="font-bold text-sm truncate">chhay5486@gmail.com</p>
+                        </div>
+                    </a>
+
+                    <a href="https://t.me/Ouch_Songchhay" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-5 flex items-center gap-4 hover:border-sky-500/60 transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-brands fa-telegram"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Phone / Telegram</p>
+                            <p class="font-bold text-sm">+855 978895863</p>
+                            <p class="text-xs text-sky-500 font-semibold">@Ouch_Songchhay</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Telegram Message Form -->
+                <form id="contactForm" class="md:col-span-7 glass-card rounded-2xl p-6 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold mb-1.5">Your Name / ឈ្មោះរបស់អ្នក</label>
+                            <input type="text" id="senderName" required placeholder="បញ្ចូលឈ្មោះ..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-sky-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1.5">Your Email or Phone</label>
+                            <input type="text" id="senderContact" required placeholder="Email ឬលេខទូរស័ព្ទ..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-sky-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1.5">Message / សាររបស់អ្នក</label>
+                        <textarea id="senderMessage" rows="4" required placeholder="សរសេរសារអំពីឱកាសកម្មសិក្សា ឬការងារ..."
+                            class="w-full px-4 py-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-sky-500"></textarea>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white font-bold text-sm shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-brands fa-telegram text-lg"></i>
+                        <span>Send Message to Telegram (@Ouch_Songchhay)</span>
+                    </button>
+                    <p id="contactStatus" class="text-xs text-emerald-500 font-semibold hidden"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="py-8 border-t border-slate-200/80 dark:border-slate-800/80 text-center text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>© 2026 <strong class="text-slate-700 dark:text-slate-200">អ៊ុច សុងឆាយ / Ouch Songchhay</strong> • IT Internship Portfolio.</p>
+            <div class="flex items-center gap-4">
+                <a href="mailto:chhay5486@gmail.com" class="hover:text-sky-500 transition-colors">chhay5486@gmail.com</a>
+                <a href="https://t.me/Ouch_Songchhay" target="_blank" rel="noopener noreferrer" class="hover:text-sky-500 transition-colors">@Ouch_Songchhay</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE PROJECT DEMO MODAL ==================== -->
+    <div id="demoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass-card w-full max-w-2xl rounded-2xl overflow-hidden border border-slate-700 shadow-2xl max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
+                <h3 id="demoModalTitle" class="font-bold text-base flex items-center gap-2">Project Demo</h3>
+                <button id="closeDemoModal" type="button" aria-label="Close Demo Modal"
+                    class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="demoModalBody" class="p-6 text-sm text-slate-700 dark:text-slate-200 overflow-y-auto">
+                Loading demo...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // All interactive logic has been moved to script.js
+    </script>
+
+
+        const themeIcon = document.getElementById('themeIcon');
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            themeIcon.className = isDark
+                ? 'fa-solid fa-sun text-amber-400'
+                : 'fa-solid fa-moon text-slate-700';
+        });
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        const translations = {
+            km: {
+                navAbout: 'អំពីខ្ញុំ',
+                navProjects: 'គម្រោង',
+                navEducation: 'ការសិក្សា',
+                navContact: 'ទំនាក់ទំនង',
+                aboutBadge: 'IT Internship • និស្សិតឆ្នាំទី ២ (2025–បច្ចុប្បន្ន)',
+                heroBio: 'ខ្ញុំជានិស្សិតឆ្នាំទី២ ដែលកំពុងស្វែងរកឱកាសការងារ (IT Internship) ដែលទាក់ទងនឹងជំនាញដែលខ្ញុំបានរៀន និងការអនុវត្តកន្លងមក ដើម្បីមកធ្វើការជាក់ស្តែង និងអភិវឌ្ឍសមត្ថភាពឱ្យកាន់តែប្រសើរ។',
+                skillsHeading: 'Core Skills & Technologies',
+                btnTestProjects: 'សាកល្បងគម្រោងទាំង ៨',
+                btnContactMe: 'ទំនាក់ទំនងមកខ្ញុំ',
+                projectsTitle: 'គម្រោងដែលអាច Test បានផ្ទាល់',
+                projectsSub: 'ចុចប៊ូតុង "Test Project" លើកាតណាមួយខាងក្រោម ដើម្បីបើកសាកល្បងកម្មវិធីទាំង ៨ ដោយផ្ទាល់។',
+                btnTest: 'Test Project',
+                educationTitle: 'ការសិក្សា និងតារាងប្រតិបត្តិពិន្ទុ',
+                contactTitle: 'ទំនាក់ទំនងមកខ្ញុំ',
+                contactSub: 'បំពេញសារខាងក្រោម ហើយចុច "Send Message to Telegram" ដើម្បីផ្ញើសារមកកាន់ Telegram របស់ខ្ញុំផ្ទាល់។'
+            },
+            en: {
+                navAbout: 'About Me',
+                navProjects: 'Projects',
+                navEducation: 'Education',
+                navContact: 'Contact Me',
+                aboutBadge: 'IT Internship • Year 2 Student (2025–Now)',
+                heroBio: 'I am a Year 2 IT student actively seeking an IT Internship opportunity related to the skills and practical projects I have built, to gain real-world experience and further develop my abilities.',
+                skillsHeading: 'Core Skills & Technologies',
+                btnTestProjects: 'Test Interactive Projects (8)',
+                btnContactMe: 'Contact Me',
+                projectsTitle: 'Testable Projects & Mini-Apps',
+                projectsSub: 'Click "Test Project" on any card below to launch and test all 8 live applications directly inside this page.',
+                btnTest: 'Test Project',
+                educationTitle: 'Education & Grade Transcript',
+                contactTitle: 'Contact Me',
+                contactSub: 'Fill out the form below and click "Send Message to Telegram" to send your message directly to my Telegram.'
+            }
+        };
+
+        let currentLang = 'km';
+        const langToggle = document.getElementById('langToggle');
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'km' ? 'en' : 'km';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+        });
+
+        // =========================================================================
+        // 2. IRON MAN HOVER / TOUCH SCANNER CARD
+        // =========================================================================
+        const ironmanCard = document.getElementById('ironmanCard');
+        const ironmanOverlay = document.getElementById('ironmanOverlay');
+        const scannerRing = document.getElementById('scannerRing');
+
+        if (ironmanCard) {
+            const radius = 75;
+
+            function updateScanner(clientX, clientY) {
+                const rect = ironmanCard.getBoundingClientRect();
+                const x = clientX - rect.left;
+                const y = clientY - rect.top;
+
+                ironmanCard.classList.add('scanning');
+                ironmanOverlay.style.clipPath = `circle(${radius}px at ${x}px ${y}px)`;
+                scannerRing.style.left = `${x}px`;
+                scannerRing.style.top = `${y}px`;
+            }
+
+            function resetScanner() {
+                ironmanCard.classList.remove('scanning');
+                ironmanOverlay.style.clipPath = `circle(0px at 50% 50%)`;
+            }
+
+            ironmanCard.addEventListener('mousemove', (e) => updateScanner(e.clientX, e.clientY));
+            ironmanCard.addEventListener('mouseleave', resetScanner);
+
+            ironmanCard.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) {
+                    updateScanner(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+            ironmanCard.addEventListener('touchend', resetScanner);
+        }
+
+        // =========================================================================
+        // 3. EDUCATION TRANSCRIPT DATA (BUILD BRIGHT UNIVERSITY - BBU)
+        // =========================================================================
+        const transcriptData = {
+            y1s1: {
+                title: 'Year 1, Semester 1 (2025) — GPA: 3.40',
+                rows: [
+                    { subject: 'Core English', midterm: '49.0', final: '30.0', total: '79.0', grade: 'B' },
+                    { subject: 'Critical Thinking and Growth Mindset', midterm: '49.0', final: '29.0', total: '78.0', grade: 'B' },
+                    { subject: 'Digital Literacy', midterm: '50.0', final: '35.0', total: '85.0', grade: 'A' },
+                    { subject: 'Economics', midterm: '49.0', final: '27.0', total: '76.0', grade: 'B' },
+                    { subject: 'Financial Literacy', midterm: '53.0', final: '39.0', total: '92.0', grade: 'A' }
+                ]
+            },
+            y1s2: {
+                title: 'Year 1, Semester 2 (2025) — Cumulative GPA: 3.55',
+                rows: [
+                    { subject: 'Fundamental for Computer Technology', midterm: '57.5', final: '38.0', total: '95.5', grade: 'A' },
+                    { subject: 'Graphic Design', midterm: '50.0', final: '38.0', total: '88.0', grade: 'A' },
+                    { subject: 'Mathematics for Computing', midterm: '51.0', final: '34.0', total: '85.0', grade: 'A' },
+                    { subject: 'Presentation Skills', midterm: '50.0', final: '26.0', total: '76.0', grade: 'B' },
+                    { subject: 'Programming Methodology', midterm: '53.0', final: '30.0', total: '83.0', grade: 'B+' }
+                ]
+            },
+            y2: {
+                title: 'Year 2 (2025–Now) — Core IT Subjects in Progress',
+                rows: [
+                    { subject: 'Web Development (HTML, CSS, JavaScript)', midterm: 'In Progress', final: '-', total: 'Practicing', grade: 'Active' },
+                    { subject: 'Object-Oriented Programming (Java)', midterm: 'In Progress', final: '-', total: 'Practicing', grade: 'Active' },
+                    { subject: 'Python & C Programming Fundamentals', midterm: 'In Progress', final: '-', total: 'Practicing', grade: 'Active' },
+                    { subject: 'Computer Networking Basics', midterm: 'In Progress', final: '-', total: 'Practicing', grade: 'Active' }
+                ]
+            }
+        };
+
+        function switchEduTab(tabKey, btnEl) {
+            document.querySelectorAll('.edu-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-slate-950');
+                btn.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            if (btnEl) {
+                btnEl.classList.add('bg-sky-500', 'text-slate-950');
+                btnEl.classList.remove('text-slate-600', 'dark:text-slate-300');
+            }
+
+            const data = transcriptData[tabKey];
+            const container = document.getElementById('eduTranscriptContainer');
+            container.innerHTML = `
+                <div class="mb-3 flex items-center justify-between text-xs font-bold text-sky-500">
+                    <span>${data.title}</span>
+                    <span>Build Bright University (BBU)</span>
+                </div>
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-slate-200/80 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200">
+                            <th class="py-2.5 px-3 rounded-tl-xl">Subject Name</th>
+                            <th class="py-2.5 px-3 text-center">M.Term</th>
+                            <th class="py-2.5 px-3 text-center">Final</th>
+                            <th class="py-2.5 px-3 text-center">Total</th>
+                            <th class="py-2.5 px-3 text-center rounded-tr-xl">Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                        ${data.rows.map(r => `
+                            <tr class="hover:bg-sky-500/5 transition-colors">
+                                <td class="py-2.5 px-3 font-medium">${r.subject}</td>
+                                <td class="py-2.5 px-3 text-center text-slate-500 dark:text-slate-400">${r.midterm}</td>
+                                <td class="py-2.5 px-3 text-center text-slate-500 dark:text-slate-400">${r.final}</td>
+                                <td class="py-2.5 px-3 text-center font-bold">${r.total}</td>
+                                <td class="py-2.5 px-3 text-center">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${
+                                        r.grade === 'A' ? 'bg-emerald-500/15 text-emerald-500' :
+                                        r.grade === 'B+' ? 'bg-sky-500/15 text-sky-500' :
+                                        'bg-indigo-500/15 text-indigo-400'
+                                    }">${r.grade}</span>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+        // Load Year 1 Semester 2 (showing Cumulative GPA 3.55) by default
+        switchEduTab('y1s2', document.querySelectorAll('.edu-tab-btn')[1]);
+
+        // =========================================================================
+        // 4. CONTACT FORM -> SEND TO TELEGRAM (@Ouch_Songchhay)
+        // =========================================================================
+        const TELEGRAM_USERNAME = 'Ouch_Songchhay';
+        // Optional: Add Bot Token & Chat ID if you ever want silent background delivery
+        const TELEGRAM_BOT_TOKEN = '';
+        const TELEGRAM_CHAT_ID = '';
+
+        const contactForm = document.getElementById('contactForm');
+        const contactStatus = document.getElementById('contactStatus');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const contact = document.getElementById('senderContact').value.trim();
+            const message = document.getElementById('senderMessage').value.trim();
+
+            const formattedText =
+                `📩 New Portfolio Message\n` +
+                `👤 Name: ${name}\n` +
+                `📞 Contact: ${contact}\n` +
+                `💬 Message: ${message}`;
+
+            if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+                try {
+                    await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: formattedText })
+                    });
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+
+            // Open Telegram chat with pre-filled message directly to @Ouch_Songchhay
+            const tgUrl = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(formattedText)}`;
+            window.open(tgUrl, '_blank', 'noopener,noreferrer');
+
+            contactStatus.classList.remove('hidden');
+            contactStatus.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> កំពុងបើក Telegram (@${TELEGRAM_USERNAME}) ដើម្បីផ្ញើសាររបស់អ្នក!`;
+            contactForm.reset();
+        });
+
+        // =========================================================================
+        // 5. INTERACTIVE MODAL LAUNCHER FOR ALL 8 PROJECTS
+        // =========================================================================
+        const demoModal = document.getElementById('demoModal');
+        const demoModalTitle = document.getElementById('demoModalTitle');
+        const demoModalBody = document.getElementById('demoModalBody');
+        const closeDemoModal = document.getElementById('closeDemoModal');
+
+        let activeInterval = null;
+        let snakeKeyHandler = null;
+
+        function cleanupActiveDemo() {
+            if (activeInterval) {
+                clearInterval(activeInterval);
+                activeInterval = null;
+            }
+            if (snakeKeyHandler) {
+                document.removeEventListener('keydown', snakeKeyHandler);
+                snakeKeyHandler = null;
+            }
+        }
+
+        function closeModal() {
+            cleanupActiveDemo();
+            demoModal.classList.add('hidden');
+            demoModal.classList.remove('flex');
+        }
+
+        closeDemoModal.addEventListener('click', closeModal);
+        demoModal.addEventListener('click', (e) => {
+            if (e.target === demoModal) closeModal();
+        });
+
+        function openProjectDemo(type) {
+            cleanupActiveDemo();
+            demoModal.classList.remove('hidden');
+            demoModal.classList.add('flex');
+
+            if (type === 'morph') {
+                demoModalTitle.innerHTML = `<i class="fa-solid fa-shapes text-sky-500"></i> #01 • 30-Particle Morphing Shapes`;
+                demoModalBody.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="morph-stage" id="morphStage"></div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="morphShapeLabel" class="text-xs font-extrabold uppercase tracking-widest text-sky-400">Shape: Diamond</span>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="triggerMorphShape(0)" class="px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-400 text-xs font-bold hover:bg-sky-500 hover:text-slate-950">Diamond</button>
+                                <button type="button" onclick="triggerMorphShape(1)" class="px-3 py-1.5 rounded-lg bg-yellow-500/20 text-yellow-400 text-xs font-bold hover:bg-yellow-400 hover:text-slate-950">Star</button>
+                                <button type="button" onclick="triggerMorphShape(2)" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 text-xs font-bold hover:bg-rose-500 hover:text-white">Heart</button>
+                                <button type="button" onclick="triggerMorphShape(3)" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-bold hover:bg-emerald-500 hover:text-slate-950">Book</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                initMorphDemo();
+            } else if (type === 'qr') {
+                demoModalTitle.innerHTML = `<i class="fa-solid fa-qrcode text-purple-500"></i> #02 • QR-Code Generator`;
+                demoModalBody.innerHTML = `
+                    <div class="space-y-4">
+                        <input type="text" id="qrTextInput" value="https://t.me/Ouch_Songchhay" placeholder="Enter URL or text..."
+                            class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm">
+                        <div class="grid grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs mb-1">Dark Color</label>
+                                <input type="color" id="qrDarkColor" value="#0f172a" class="w-full h-10 rounded-lg cursor-pointer">
+                            </div>
+                            <div>
+                                <label class="block text-xs mb-1">Light Color</label>
+                                <input type="color" id="qrLightColor" value="#ffffff" class="w-full h-10 rounded-lg cursor-pointer">
+                            </div>
+                            <div>
+                                <label class="block text-xs mb-1">Size</label>
+                                <select id="qrSizeSelect" class="w-full h-10 px-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs">
+                                    <option value="160">160 x 160</option>
+                                    <option value="200" selected>200 x 200</option>
+                                    <option value="240">240 x 240</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex justify-center p-5 bg-white rounded-2xl">
+                            <div id="qrCanvasContainer"></div>
+                        </div>
+                        <button type="button" id="downloadQrBtn" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs">
+                            <i class="fa-solid fa-download mr-1.5"></i> Download QR PNG
+                        </button>
+                    </div>
+                `;
+                initQrDemo();
+            } else if (type === 'weather') {
+                demoModalTitle.innerHTML = `<i class="fa-solid fa-cloud-sun text-cyan-400"></i> #03 • Weather Forecast App`;
+                demoModalBody.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex gap-2">
+                            <input type="text" id="weatherCityInput" value="Battambang" placeholder="Enter city (e.g., Battambang, Phnom Penh, Siem Reap)..."
+                                class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm">
+                            <button type="button" id="weatherSearchBtn" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">
+                                Search
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" class="city-chip px-3 py-1 rounded-full bg-slate-800 text-xs hover:bg-sky-500 hover:text-slate-950" data-city="Battambang">Battambang</button>
+                            <button type="button" class="city-chip px-3 py-1 rounded-full bg-slate-800 text-xs hover:bg-sky-500 hover:text-slate-950" data-city="Phnom Penh">Phnom Penh</button>
+                            <button type="button" class="city-chip px-3 py-1 rounded-full bg-slate-800 text-xs hover:bg-sky-500 hover:text-slate-950" data-city="Siem Reap">Siem Reap</button>
+                            <button type="button" class="city-chip px-3 py-1 rounded-full bg-slate-800 text-xs hover:bg-sky-500 hover:text-slate-950" data-city="Tokyo">Tokyo</button>
+                        </div>
+                        <div id="weatherResultBox" class="p-6 rounded-2xl bg-gradient-to-br from-sky-600 to-indigo-900 text-white text-center space-y-3"></div>
+                    </div>
+                `;
+                initWeatherDemo();
+            } else if (type === 'auth') {
+                demoModalTitle.innerHTML = `<i class="fa-solid fa-film text-pink-400"></i> #04 • My Movie Glass Auth UI`;
+                demoModalBody.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-fuchsia-950 to-indigo-950 border border-pink-500/30 max-w-md mx-auto space-y-4">
+                        <div class="text-center">
+                            <h4 class="text-xl font-extrabold text-white">Welcome to <span class="text-pink-400">My Movie</span></h4>
+                            <p class="text-xs text-slate-300 mt-1">Sign in to test interactive password toggle &amp; validation</p>
+                        </div>
+                        <form id="movieAuthForm" class="space-y-3">
+                            <input type="text" required placeholder="Full Name (e.g., Ouch Songchhay)"
+                                class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-xs placeholder-slate-300">
+                            <input type="email" required placeholder="Email Address"
+                                class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-xs placeholder-slate-300">
+                            <div class="relative">
+                                <input type="password" id="moviePassInput" required placeholder="Password"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-xs placeholder-slate-300 pr-10">
+                                <button type="button" id="toggleMoviePass" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 hover:text-white">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-fuchsia-600 text-white font-bold text-xs">
+                                Create Account →
+                            </button>
+                        </form>
+                        <p id="movieAuthMsg" class="text-center text-xs text-emerald-400 font-semibold hidden"></p>
+                    </div>
+                `;
+                initAuthDemo();
+            } else if (type === 'dice') {
+                demoModalTitle.innerHTML = `<i class="fa-solid fa-dice text-emerald-400"></i> #05 • 6-Dice Roller (គ្រាប់ឡុកឡាក់ ៦)`;
+                demoModalBody.innerHTML = `
+                    <div class="space-y-5 text-center">
+                        <div id="diceGrid" class="grid grid-cols-3 gap-3 max-w-xs mx-auto"></div>
+                        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-700">
+                            <p class="text-xs text-slate-400">ផលបូកសរុប (Total Sum)</p>
+                            <p id="diceTotalText" class="text-3xl font-extrabold text-emerald-400 mt-1">21</p>
+                            <p id="diceComboText" class="text-xs font-bold text-amber-400 mt-1">ធំ (Big • 19–36)</p>
+                        </div>
+                        <button type="button" id="rollDiceBtn" class="px-8 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm">
+                            <i class="fa-solid fa-dice mr-1.5"></i> ក្រឡុកគ្រាប់ឡុកឡាក់ (Roll 6 Dice)
+                        </button>
+                    </div>
+                `;
+                initDiceDemo();
+            } else if (type === 'snake') {
+                demoModalTitle.innerHTML = `<i class="fa-solid fa-staff-snake text-lime-400"></i> #06 • Classic Snake Game (ហ្គេមពស់)`;
+                demoModalBody.innerHTML = `
+                    <div class="flex flex-col items-center space-y-3">
+                        <div class="flex items-center justify-between w-full max-w-[320px] text-xs font-bold">
+                            <span>Score: <strong id="snakeScore" class="text-lime-400">0</strong></span>
+                            <button type="button" id="snakeRestartBtn" class="px-3 py-1 rounded-lg bg-lime-500 text-slate-950 font-bold">Restart</button>
+                        </div>
+                        <canvas id="snakeCanvas" width="320" height="320" class="rounded-xl border-2 border-lime-500/40 bg-slate-950"></canvas>
+                        <!-- Mobile / Touch D-Pad -->
+                        <div class="grid grid-cols-3 gap-1.5 w-36 pt-1">
+                            <div></div>
+                            <button type="button" onclick="setSnakeDir(0,-1)" class="p-2.5 rounded-lg bg-slate-800 hover:bg-lime-500 hover:text-slate-950"><i class="fa-solid fa-arrow-up"></i></button>
+                            <div></div>
+                            <button type="button" onclick="setSnakeDir(-1,0)" class="p-2.5 rounded-lg bg-slate-800 hover:bg-lime-500 hover:text-slate-950"><i class="fa-solid fa-arrow-left"></i></button>
+                            <button type="button" onclick="setSnakeDir(0,1)" class="p-2.5 rounded-lg bg-slate-800 hover:bg-lime-500 hover:text-slate-950"><i class="fa-solid fa-arrow-down"></i></button>
+                            <button type="button" onclick="setSnakeDir(1,0)" class="p-2.5 rounded-lg bg-slate-800 hover:bg-lime-500 hover:text-slate-950"><i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                `;
+                initSnakeDemo();
+            } else if (type === 'calculator') {
+                demoModalTitle.innerHTML = `<i class="fa-solid fa-calculator text-amber-400"></i> #07 • Smart Calculator`;
+                demoModalBody.innerHTML = `
+                    <div class="max-w-xs mx-auto bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <div class="p-3 rounded-xl bg-slate-900 text-right">
+                            <div id="calcExpr" class="text-xs text-slate-400 h-4 overflow-hidden"></div>
+                            <div id="calcDisplay" class="text-2xl font-extrabold text-white truncate">0</div>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-sm font-bold">
+                            <button type="button" onclick="calcAction('C')" class="p-3 rounded-xl bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white">C</button>
+                            <button type="button" onclick="calcAction('DEL')" class="p-3 rounded-xl bg-slate-800 text-amber-400 hover:bg-slate-700">⌫</button>
+                            <button type="button" onclick="calcAction('%')" class="p-3 rounded-xl bg-slate-800 text-sky-400 hover:bg-slate-700">%</button>
+                            <button type="button" onclick="calcAction('/')" class="p-3 rounded-xl bg-sky-500/20 text-sky-400 hover:bg-sky-500 hover:text-slate-950">÷</button>
+
+                            <button type="button" onclick="calcAction('7')" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white">7</button>
+                            <button type="button" onclick="calcAction('8')" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white">8</button>
+                            <button type="button" onclick="calcAction('9')" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white">9</button>
+                            <button type="button" onclick="calcAction('*')" class="p-3 rounded-xl bg-sky-500/20 text-sky-400 hover:bg-sky-500 hover:text-slate-950">×</button>
+
+                            <button type="button" onclick="calcAction('4')" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white">4</button>
+                            <button type="button" onclick="calcAction('5')" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white">5</button>
+                            <button type="button" onclick="calcAction('6')" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white">6</button>
+                            <button type="button" onclick="calcAction('-')" class="p-3 rounded-xl bg-sky-500/20 text-sky-400 hover:bg-sky-500 hover:text-slate-950">−</button>
+
+                            <button type="button" onclick="calcAction('1')" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white">1</button>
+                            <button type="button" onclick="calcAction('2')" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white">2</button>
+                            <button type="button" onclick="calcAction('3')" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white">3</button>
+                            <button type="button" onclick="calcAction('+')" class="p-3 rounded-xl bg-sky-500/20 text-sky-400 hover:bg-sky-500 hover:text-slate-950">+</button>
+
+                            <button type="button" onclick="calcAction('sqrt')" class="p-3 rounded-xl bg-slate-800 text-emerald-400 hover:bg-slate-700">√</button>
+                            <button type="button" onclick="calcAction('0')" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white">0</button>
+                            <button type="button" onclick="calcAction('.')" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white">.</button>
+                            <button type="button" onclick="calcAction('=')" class="p-3 rounded-xl bg-sky-500 text-slate-950 hover:bg-sky-400">=</button>
+                        </div>
+                    </div>
+                `;
+                initCalcDemo();
+            } else if (type === 'chatbot') {
+                demoModalTitle.innerHTML = `<i class="fa-solid fa-robot text-violet-400"></i> #08 • AI &amp; Portfolio Assistant Chatbot`;
+                demoModalBody.innerHTML = `
+                    <div class="flex flex-col h-[380px]">
+                        <div id="chatMessages" class="flex-1 overflow-y-auto p-3 space-y-2.5 bg-slate-950 rounded-xl border border-slate-800">
+                            <div class="bg-slate-800 text-slate-100 p-3 rounded-xl max-w-[85%] text-xs leading-relaxed">
+                                សួស្តី! 👋 ខ្ញុំជាជំនួយការប្រចាំ Portfolio របស់ <b>អ៊ុច សុងឆាយ (Ouch Songchhay)</b>។ អ្នកអាចសួរខ្ញុំអំពី <b>Skills</b>, <b>Education (BBU)</b>, <b>គម្រោងទាំង ៨</b> ឬ <b>Contact</b>!
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 my-2.5">
+                            <button type="button" class="quick-q px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] hover:bg-sky-500 hover:text-slate-950" data-q="តើអ្នកមានជំនាញអ្វីខ្លះ?">💻 Skills</button>
+                            <button type="button" class="quick-q px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] hover:bg-sky-500 hover:text-slate-950" data-q="ប្រាប់ពីការសិក្សា និង GPA">🎓 Education (GPA 3.55)</button>
+                            <button type="button" class="quick-q px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] hover:bg-sky-500 hover:text-slate-950" data-q="ប្រាប់ពីគម្រោងទាំង ៨">🚀 8 Projects</button>
+                            <button type="button" class="quick-q px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] hover:bg-sky-500 hover:text-slate-950" data-q="របៀបទំនាក់ទំនង">📩 Contact</button>
+                        </div>
+                        <form id="chatForm" class="flex gap-2">
+                            <input type="text" id="chatInput" required placeholder="សួរអំពី Songchhay ឬគម្រោង..."
+                                class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">ផ្ញើ</button>
+                        </form>
+                    </div>
+                `;
+                initChatbotDemo();
+            }
+        }
+
+        // --- Demo 1: Morphing Shapes ---
+        let morphDots = [];
+        let morphShapes = [];
+        let morphIdx = 0;
+
+        function initMorphDemo() {
+            const stage = document.getElementById('morphStage');
+            const total = 30;
+            morphDots = [];
+
+            for (let i = 1; i <= total; i++) {
+                const p = document.createElement('p');
+                p.className = 'morph-dot';
+                p.textContent = i;
+                p.style.left = (Math.random() * 90 + 5) + '%';
+                p.style.top = (Math.random() * 90 + 5) + '%';
+                stage.appendChild(p);
+                morphDots.push(p);
+            }
+
+            function poly(vertices) {
+                const pts = [];
+                const perEdge = total / vertices.length;
+                for (let i = 0; i < total; i++) {
+                    const edge = Math.floor(i / perEdge);
+                    const t = (i % perEdge) / perEdge;
+                    const p1 = vertices[edge];
+                    const p2 = vertices[(edge + 1) % vertices.length];
+                    pts.push({ x: p1.x + (p2.x - p1.x) * t, y: p1.y + (p2.y - p1.y) * t });
+                }
+                return pts;
+            }
+
+            const starVerts = [];
+            for (let i = 0; i < 10; i++) {
+                const a = (i * Math.PI / 5) - Math.PI / 2;
+                const r = i % 2 === 0 ? 38 : 16;
+                starVerts.push({ x: 50 + r * Math.cos(a), y: 52 + r * Math.sin(a) });
+            }
+
+            const heartPts = [];
+            for (let i = 0; i < total; i++) {
+                const t = (i / total) * Math.PI * 2;
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                heartPts.push({ x: 50 + x * 2.1, y: 47 + y * 2.3 });
+            }
+
+            morphShapes = [
+                { name: 'Diamond', color: '#38bdf8', pts: poly([{ x: 35, y: 16 }, { x: 65, y: 16 }, { x: 80, y: 38 }, { x: 50, y: 88 }, { x: 20, y: 38 }]) },
+                { name: 'Star', color: '#facc15', pts: poly(starVerts) },
+                { name: 'Heart', color: '#f43f5e', pts: heartPts },
+                { name: 'Book', color: '#10b981', pts: poly([{ x: 50, y: 24 }, { x: 22, y: 18 }, { x: 22, y: 78 }, { x: 50, y: 84 }, { x: 78, y: 78 }, { x: 78, y: 18 }, { x: 50, y: 24 }]) }
+            ];
+
+            morphIdx = 0;
+            setTimeout(() => triggerMorphShape(0), 100);
+            activeInterval = setInterval(() => {
+                morphIdx = (morphIdx + 1) % morphShapes.length;
+                triggerMorphShape(morphIdx);
+            }, 2600);
+        }
+
+        function triggerMorphShape(idx) {
+            morphIdx = idx;
+            const shape = morphShapes[idx];
+            const label = document.getElementById('morphShapeLabel');
+            if (label) label.textContent = `Shape: ${shape.name}`;
+            morphDots.forEach((dot, i) => {
+                dot.style.left = shape.pts[i].x + '%';
+                dot.style.top = shape.pts[i].y + '%';
+                dot.style.backgroundColor = shape.color;
+                dot.style.boxShadow = `0 0 10px ${shape.color}`;
+                dot.style.color = shape.name === 'Star' ? '#0f172a' : '#fff';
+            });
+        }
+
+        // --- Demo 2: QR Code Generator ---
+        function initQrDemo() {
+            const input = document.getElementById('qrTextInput');
+            const dark = document.getElementById('qrDarkColor');
+            const light = document.getElementById('qrLightColor');
+            const size = document.getElementById('qrSizeSelect');
+            const box = document.getElementById('qrCanvasContainer');
+            const dlBtn = document.getElementById('downloadQrBtn');
+
+            function generate() {
+                box.innerHTML = '';
+                const s = Number(size.value);
+                new QRCode(box, {
+                    text: input.value.trim() || 'https://t.me/Ouch_Songchhay',
+                    width: s,
+                    height: s,
+                    colorDark: dark.value,
+                    colorLight: light.value
+                });
+            }
+
+            [input, dark, light, size].forEach(el => el.addEventListener('input', generate));
+            dlBtn.addEventListener('click', () => {
+                const canvas = box.querySelector('canvas');
+                if (canvas) {
+                    const a = document.createElement('a');
+                    a.download = 'Ouch_Songchhay_QR.png';
+                    a.href = canvas.toDataURL('image/png');
+                    a.click();
+                }
+            });
+            generate();
+        }
+
+        // --- Demo 3: Weather App ---
+        function initWeatherDemo() {
+            const input = document.getElementById('weatherCityInput');
+            const btn = document.getElementById('weatherSearchBtn');
+            const box = document.getElementById('weatherResultBox');
+
+            const weatherDB = {
+                battambang: { city: 'Battambang, KH', temp: '31°C', desc: 'Sunny & Warm', humidity: '62%', wind: '12 km/h', icon: 'fa-sun text-amber-300' },
+                'phnom penh': { city: 'Phnom Penh, KH', temp: '33°C', desc: 'Partly Cloudy', humidity: '68%', wind: '15 km/h', icon: 'fa-cloud-sun text-amber-200' },
+                'siem reap': { city: 'Siem Reap, KH', temp: '30°C', desc: 'Clear Sky', humidity: '64%', wind: '10 km/h', icon: 'fa-sun text-yellow-300' },
+                tokyo: { city: 'Tokyo, JP', temp: '18°C', desc: 'Light Breeze', humidity: '54%', wind: '19 km/h', icon: 'fa-wind text-cyan-200' }
+            };
+
+            function renderCity(q) {
+                const key = q.trim().toLowerCase();
+                const data = weatherDB[key] || {
+                    city: q.trim() || 'Battambang',
+                    temp: `${Math.floor(Math.random() * 10) + 25}°C`,
+                    desc: 'Clear & Pleasant',
+                    humidity: `${Math.floor(Math.random() * 20) + 55}%`,
+                    wind: `${Math.floor(Math.random() * 10) + 8} km/h`,
+                    icon: 'fa-cloud-sun text-amber-300'
+                };
+                box.innerHTML = `
+                    <p class="text-sm font-bold opacity-90">${data.city}</p>
+                    <div class="flex items-center justify-center gap-3 my-2">
+                        <i class="fa-solid ${data.icon} text-4xl"></i>
+                        <span class="text-4xl font-extrabold">${data.temp}</span>
+                    </div>
+                    <p class="text-xs font-semibold">${data.desc}</p>
+                    <div class="grid grid-cols-2 gap-2 pt-3 border-t border-white/20 text-xs">
+                        <div><i class="fa-solid fa-droplet mr-1"></i> Humidity: <b>${data.humidity}</b></div>
+                        <div><i class="fa-solid fa-wind mr-1"></i> Wind: <b>${data.wind}</b></div>
+                    </div>
+                `;
+            }
+
+            btn.addEventListener('click', () => renderCity(input.value));
+            document.querySelectorAll('.city-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    input.value = chip.dataset.city;
+                    renderCity(chip.dataset.city);
+                });
+            });
+            renderCity(input.value);
+        }
+
+        // --- Demo 4: My Movie Auth UI ---
+        function initAuthDemo() {
+            const pass = document.getElementById('moviePassInput');
+            const toggle = document.getElementById('toggleMoviePass');
+            const form = document.getElementById('movieAuthForm');
+            const msg = document.getElementById('movieAuthMsg');
+
+            toggle.addEventListener('click', () => {
+                const isPwd = pass.type === 'password';
+                pass.type = isPwd ? 'text' : 'password';
+                toggle.innerHTML = isPwd ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                msg.textContent = '✓ Account created successfully in My Movie UI!';
+                msg.classList.remove('hidden');
+            });
+        }
+
+        // --- Demo 5: 6-Dice Roller ---
+        function initDiceDemo() {
+            const grid = document.getElementById('diceGrid');
+            const totalText = document.getElementById('diceTotalText');
+            const comboText = document.getElementById('diceComboText');
+            const btn = document.getElementById('rollDiceBtn');
+            const faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+
+            function roll() {
+                let sum = 0;
+                const vals = [];
+                grid.innerHTML = '';
+                for (let i = 0; i < 6; i++) {
+                    const v = Math.floor(Math.random() * 6) + 1;
+                    vals.push(v);
+                    sum += v;
+                    const die = document.createElement('div');
+                    die.className = 'dice-rolling h-20 rounded-2xl bg-white text-slate-900 flex items-center justify-center text-5xl shadow-lg border-2 border-emerald-400';
+                    die.textContent = faces[v - 1];
+                    grid.appendChild(die);
+                }
+                totalText.textContent = sum;
+                const isTriple = new Set(vals).size <= 3;
+                comboText.textContent = `${sum >= 19 ? 'ធំ (Big • 19–36)' : 'តូច (Small • 6–18)'}${isTriple ? ' • Lucky Combo!' : ''}`;
+            }
+
+            btn.addEventListener('click', roll);
+            roll();
+        }
+
+        // --- Demo 6: Classic Snake Game ---
+        let snakeVel = { x: 1, y: 0 };
+        function setSnakeDir(x, y) {
+            if (snakeVel.x !== -x && snakeVel.y !== -y) {
+                snakeVel = { x, y };
+            }
+        }
+
+        function initSnakeDemo() {
+            const canvas = document.getElementById('snakeCanvas');
+            const ctx = canvas.getContext('2d');
+            const scoreEl = document.getElementById('snakeScore');
+            const restartBtn = document.getElementById('snakeRestartBtn');
+            const gridSize = 16;
+            const tileCount = 20;
+
+            let snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+            let food = { x: 15, y: 10 };
+            let score = 0;
+            snakeVel = { x: 1, y: 0 };
+
+            function resetGame() {
+                snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+                food = { x: 15, y: 10 };
+                score = 0;
+                snakeVel = { x: 1, y: 0 };
+                scoreEl.textContent = score;
+            }
+
+            snakeKeyHandler = (e) => {
+                if (e.key === 'ArrowUp') { e.preventDefault(); setSnakeDir(0, -1); }
+                if (e.key === 'ArrowDown') { e.preventDefault(); setSnakeDir(0, 1); }
+                if (e.key === 'ArrowLeft') { e.preventDefault(); setSnakeDir(-1, 0); }
+                if (e.key === 'ArrowRight') { e.preventDefault(); setSnakeDir(1, 0); }
+            };
+            document.addEventListener('keydown', snakeKeyHandler);
+            restartBtn.addEventListener('click', resetGame);
+
+            activeInterval = setInterval(() => {
+                const head = {
+                    x: (snake[0].x + snakeVel.x + tileCount) % tileCount,
+                    y: (snake[0].y + snakeVel.y + tileCount) % tileCount
+                };
+
+                if (snake.some(seg => seg.x === head.x && seg.y === head.y)) {
+                    resetGame();
+                    return;
+                }
+
+                snake.unshift(head);
+                if (head.x === food.x && head.y === food.y) {
+                    score += 10;
+                    scoreEl.textContent = score;
+                    food = {
+                        x: Math.floor(Math.random() * tileCount),
+                        y: Math.floor(Math.random() * tileCount)
+                    };
+                } else {
+                    snake.pop();
+                }
+
+                ctx.fillStyle = '#020617';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#f43f5e';
+                ctx.beginPath();
+                ctx.arc(food.x * gridSize + 8, food.y * gridSize + 8, 6, 0, Math.PI * 2);
+                ctx.fill();
+
+                snake.forEach((seg, idx) => {
+                    ctx.fillStyle = idx === 0 ? '#a3e635' : '#4d7c0f';
+                    ctx.fillRect(seg.x * gridSize + 1, seg.y * gridSize + 1, gridSize - 2, gridSize - 2);
+                });
+            }, 130);
+        }
+
+        // --- Demo 7: Smart Calculator ---
+        let calcCurrent = '0';
+        function initCalcDemo() {
+            calcCurrent = '0';
+        }
+        function calcAction(val) {
+            const display = document.getElementById('calcDisplay');
+            const expr = document.getElementById('calcExpr');
+            if (!display) return;
+
+            if (val === 'C') {
+                calcCurrent = '0';
+                expr.textContent = '';
+            } else if (val === 'DEL') {
+                calcCurrent = calcCurrent.length > 1 ? calcCurrent.slice(0, -1) : '0';
+            } else if (val === 'sqrt') {
+                const num = parseFloat(calcCurrent);
+                expr.textContent = `√(${num})`;
+                calcCurrent = num >= 0 ? String(Number(Math.sqrt(num).toFixed(6))) : 'Error';
+            } else if (val === '=') {
+                try {
+                    expr.textContent = calcCurrent;
+                    const sanitized = calcCurrent.replace(/[^0-9+\-*/.%]/g, '');
+                    calcCurrent = String(Number(Function(`"use strict"; return (${sanitized})`)().toFixed(6)));
+                } catch {
+                    calcCurrent = 'Error';
+                }
+            } else {
+                calcCurrent = (calcCurrent === '0' && val !== '.') ? val : calcCurrent + val;
+            }
+            display.textContent = calcCurrent;
+        }
+
+        // --- Demo 8: Bilingual Portfolio Assistant Chatbot ---
+        const portfolioKnowledge = [
+            {
+                keywords: ['hello', 'hi', 'hey', 'សួស្តី', 'ជំរាបសួរ'],
+                reply: 'សួស្តី! 👋 ខ្ញុំជាជំនួយការរបស់ អ៊ុច សុងឆាយ (Ouch Songchhay)។ សួរខ្ញុំអំពី ជំនាញ (Skills), ការសិក្សា (BBU), គម្រោងទាំង ៨ ឬការទំនាក់ទំនងបាន!'
+            },
+            {
+                keywords: ['who', 'name', 'about', 'songchhay', 'ឈ្មោះ', 'ប្រវត្តិ', 'និស្សិត'],
+                reply: 'ខ្ញុំឈ្មោះ អ៊ុច សុងឆាយ (Ouch Songchhay) ជានិស្សិតឆ្នាំទី២ ផ្នែក IT នៅសាកលវិទ្យាល័យបៀលប្រាយ (Build Bright University - BBU) ហើយកំពុងស្វែងរកឱកាស IT Internship ដើម្បីអនុវត្តការងារជាក់ស្តែង!'
+            },
+            {
+                keywords: ['skill', 'skills', 'html', 'css', 'js', 'java', 'python', 'network', 'ជំនាញ'],
+                reply: 'ជំនាញស្នូលរបស់ Songchhay រួមមាន៖ HTML, CSS, JavaScript, Java, Python, C Programming និង Network Basic 💻។'
+            },
+            {
+                keywords: ['education', 'bbu', 'university', 'gpa', 'grade', 'សិក្សា', 'ពិន្ទុ', 'សាលា'],
+                reply: 'Songchhay កំពុងសិក្សាឆ្នាំទី ២ (2025–Now) នៅ Build Bright University (BBU) ដោយទទួលបាន Cumulative GPA 3.55 នៅឆ្នាំទី ១ 🎓។'
+            },
+            {
+                keywords: ['project', 'projects', 'game', 'snake', 'dice', 'qr', 'weather', 'គម្រោង'],
+                reply: 'ក្នុង Portfolio នេះមានគម្រោងចំនួន ៨ ដែលអាចចុច Test ផ្ទាល់បាន៖ Morphing Shapes, QR Generator, Weather App, My Movie UI, 6-Dice Roller, Snake Game, Calculator និង Chatbot នេះឯង!'
+            },
+            {
+                keywords: ['contact', 'telegram', 'email', 'phone', 'hire', 'ទំនាក់ទំនង'],
+                reply: 'អ្នកអាចទំនាក់ទំនងមក Songchhay តាមរយៈ Email: chhay5486@gmail.com ឬ Telegram: @Ouch_Songchhay (+855 978895863) 📩។'
+            }
+        ];
+
+        function initChatbotDemo() {
+            const box = document.getElementById('chatMessages');
+            const form = document.getElementById('chatForm');
+            const input = document.getElementById('chatInput');
+
+            function getReply(q) {
+                const low = q.toLowerCase();
+                for (const item of portfolioKnowledge) {
+                    if (item.keywords.some(k => low.includes(k))) return item.reply;
+                }
+                return 'សំណួរល្អ! 😊 ខ្ញុំអាចឆ្លើយបានច្បាស់អំពី ជំនាញ (HTML, CSS, JS, Java, Python, C, Network), ការសិក្សានៅ BBU (GPA 3.55), គម្រោងទាំង ៨ ឬ Telegram (@Ouch_Songchhay)។';
+            }
+
+            function sendMsg(text) {
+                if (!text.trim()) return;
+                const u = document.createElement('div');
+                u.className = 'bg-sky-500 text-slate-950 font-medium p-3 rounded-xl max-w-[80%] ml-auto text-xs';
+                u.textContent = text;
+                box.appendChild(u);
+
+                const b = document.createElement('div');
+                b.className = 'bg-slate-800 text-slate-100 p-3 rounded-xl max-w-[85%] text-xs leading-relaxed';
+                b.textContent = 'កំពុងគិត...';
+                box.appendChild(b);
+                box.scrollTop = box.scrollHeight;
+
+                setTimeout(() => {
+                    b.textContent = getReply(text);
+                    box.scrollTop = box.scrollHeight;
+                }, 450);
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                sendMsg(input.value);
+                input.value = '';
+            });
+
+            document.querySelectorAll('.quick-q').forEach(btn => {
+                btn.addEventListener('click', () => sendMsg(btn.dataset.q));
+            });
+        }
+    </script>
+</body>
+</html>
